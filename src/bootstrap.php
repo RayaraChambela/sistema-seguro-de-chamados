@@ -14,6 +14,7 @@ require_once __DIR__ . '/csrf.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/authz.php';
 require_once __DIR__ . '/validation.php';
+require_once __DIR__ . '/tickets.php';
 require_once __DIR__ . '/views/layout.php';
 
 // Erros inesperados vão para o log; o visitante não recebe detalhes internos.

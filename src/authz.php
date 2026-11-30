@@ -76,3 +76,27 @@ function pode_excluir(array $usuario, array $chamado): bool
 {
     return $usuario['perfil'] === 'admin' || pode_editar($usuario, $chamado);
 }
+
+/**
+ * RS06 (IDOR): busca o chamado e confere o acesso. Chamado inexistente e chamado de
+ * outra pessoa produzem a mesma resposta 404, sem revelar quais IDs existem.
+ */
+function exigir_chamado_visivel(array $usuario, int $id): array
+{
+    $chamado = $id > 0 ? buscar_chamado($id) : null;
+    if ($chamado === null || !pode_ver($usuario, $chamado)) {
+        abortar(404, 'Chamado não encontrado.');
+    }
+    return $chamado;
+}
+
+/** RF04: o status só avança uma etapa; manter o atual permite apenas atualizar a resposta. */
+function status_permitidos(string $atual): array
+{
+    return match ($atual) {
+        'pendente'       => ['pendente', 'em_atendimento'],
+        'em_atendimento' => ['em_atendimento', 'resolvido'],
+        'resolvido'      => ['resolvido'],
+        default          => [],
+    };
+}
