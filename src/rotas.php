@@ -25,6 +25,9 @@ return [
     'chamado_atender.php' => [
         'perfis' => ['admin'], 'metodos' => ['POST'],
     ],
+    'auditoria.php' => [
+        'perfis' => ['admin'], 'metodos' => ['GET'], 'menu' => 'Auditoria',
+    ],
     'logout.php' => [
         'perfis' => ['funcionario', 'admin'], 'metodos' => ['POST'],
     ],

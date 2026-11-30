@@ -6,6 +6,5 @@ $usuario = exigir_acesso_pagina();
 
 pagina_inicio('Todos os chamados');
 echo '<h1 class="h4 mb-3">Painel do administrador</h1>';
-cartoes_indicadores(indicadores($usuario));
-tabela_chamados($usuario, listar_chamados($usuario));
+conteudo_painel($usuario, 'admin_painel.php');
 pagina_fim();

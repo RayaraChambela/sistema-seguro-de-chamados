@@ -11,6 +11,5 @@ pagina_inicio('Meus chamados');
     <a class="btn btn-primary" href="chamado_novo.php">Abrir chamado</a>
 </div>
 <?php
-cartoes_indicadores(indicadores($usuario));
-tabela_chamados($usuario, listar_chamados($usuario));
+conteudo_painel($usuario, 'painel.php');
 pagina_fim();

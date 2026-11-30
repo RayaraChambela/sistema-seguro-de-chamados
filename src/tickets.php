@@ -11,16 +11,49 @@ function buscar_chamado(int $id): ?array
     return consulta(SELECT_CHAMADO . ' WHERE t.id = ?', [$id])->fetch() ?: null;
 }
 
-/** RF05: o filtro por dono é aplicado no SQL, antes de os dados saírem do banco. */
-function listar_chamados(array $usuario): array
+const POR_PAGINA = 10;
+
+/**
+ * Condições da listagem. RF05: o filtro por dono é aplicado no SQL e não pode ser
+ * removido por parâmetros da URL. O texto do WHERE só contém trechos fixos do código.
+ */
+function condicoes_listagem(array $usuario, array $filtros): array
 {
-    $sql = SELECT_CHAMADO;
+    $onde = [];
     $parametros = [];
     if ($usuario['perfil'] !== 'admin') {
-        $sql .= ' WHERE t.user_id = ?';
+        $onde[] = 't.user_id = ?';
         $parametros[] = (int) $usuario['id'];
     }
-    return consulta($sql . ' ORDER BY t.created_at DESC, t.id DESC', $parametros)->fetchAll();
+    foreach (['status' => STATUS, 'prioridade' => PRIORIDADES, 'categoria' => CATEGORIAS] as $coluna => $validos) {
+        if (array_key_exists($filtros[$coluna] ?? '', $validos)) {
+            $onde[] = "t.$coluna = ?";          // $coluna vem do array fixo acima
+            $parametros[] = $filtros[$coluna];
+        }
+    }
+    if (($filtros['q'] ?? '') !== '') {
+        // % e _ digitados pelo usuário são tratados como texto, não como curingas.
+        $termo = '%' . addcslashes($filtros['q'], '\\%_') . '%';
+        $onde[] = '(t.titulo LIKE ? OR t.descricao LIKE ?)';
+        array_push($parametros, $termo, $termo);
+    }
+    return [$onde === [] ? '' : ' WHERE ' . implode(' AND ', $onde), $parametros];
+}
+
+function contar_chamados(array $usuario, array $filtros = []): int
+{
+    [$onde, $parametros] = condicoes_listagem($usuario, $filtros);
+    return (int) consulta('SELECT COUNT(*) FROM tickets t' . $onde, $parametros)->fetchColumn();
+}
+
+function listar_chamados(array $usuario, array $filtros = [], int $pagina = 1): array
+{
+    [$onde, $parametros] = condicoes_listagem($usuario, $filtros);
+    array_push($parametros, POR_PAGINA, (max(1, $pagina) - 1) * POR_PAGINA);
+    return consulta(
+        SELECT_CHAMADO . $onde . ' ORDER BY t.created_at DESC, t.id DESC LIMIT ? OFFSET ?',
+        $parametros
+    )->fetchAll();
 }
 
 function indicadores(array $usuario): array

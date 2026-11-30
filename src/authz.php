@@ -25,6 +25,7 @@ function exigir_acesso_pagina(): array
 
     $rota = rotas()[basename($_SERVER['SCRIPT_NAME'])] ?? null;
     if ($rota === null || !in_array($usuario['perfil'], $rota['perfis'], true)) {
+        registrar('acesso_negado', (int) $usuario['id'], null, basename($_SERVER['SCRIPT_NAME']));
         abortar(403, 'Acesso negado: seu perfil não tem permissão para esta operação.');
     }
 
@@ -85,6 +86,9 @@ function exigir_chamado_visivel(array $usuario, int $id): array
 {
     $chamado = $id > 0 ? buscar_chamado($id) : null;
     if ($chamado === null || !pode_ver($usuario, $chamado)) {
+        if ($chamado !== null) {
+            registrar('acesso_negado', (int) $usuario['id'], $id, 'chamado de outro usuário');
+        }
         abortar(404, 'Chamado não encontrado.');
     }
     return $chamado;

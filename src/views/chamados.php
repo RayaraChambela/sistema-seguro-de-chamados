@@ -115,3 +115,64 @@ function formulario_chamado(string $acao, array $dados, string $rotuloBotao): vo
     </form>
     <?php
 }
+
+function filtros_da_url(): array
+{
+    $q = texto_limpo(parametro('q')) ?? '';
+    return [
+        'q'          => mb_substr($q, 0, 100, 'UTF-8'),
+        'status'     => parametro('status'),
+        'prioridade' => parametro('prioridade'),
+        'categoria'  => parametro('categoria'),
+    ];
+}
+
+function links_paginacao(string $arquivo, array $filtros, int $pagina, int $paginas): void
+{
+    if ($paginas <= 1) {
+        return;
+    }
+    echo '<nav class="mt-3" aria-label="Paginação"><ul class="pagination flex-wrap">';
+    for ($i = 1; $i <= $paginas; $i++) {
+        $url = $arquivo . '?' . http_build_query(array_filter($filtros, 'strlen') + ['pagina' => $i]);
+        echo '<li class="page-item' . ($i === $pagina ? ' active' : '') . '">'
+            . '<a class="page-link" href="' . e($url) . '">' . $i . '</a></li>';
+    }
+    echo '</ul></nav>';
+}
+
+/** Indicadores, filtros, tabela e paginação: usado pelos dois painéis. */
+function conteudo_painel(array $usuario, string $arquivo): void
+{
+    cartoes_indicadores(indicadores($usuario));
+
+    $filtros = filtros_da_url();
+    $paginas = max(1, (int) ceil(contar_chamados($usuario, $filtros) / POR_PAGINA));
+    $pagina = min(max(1, id_valido(parametro('pagina'))), $paginas);
+    ?>
+    <form method="get" action="<?= e($arquivo) ?>" class="row g-2 mb-3">
+        <div class="col-12 col-md-4">
+            <input class="form-control" name="q" value="<?= e($filtros['q']) ?>" maxlength="100"
+                   placeholder="Pesquisar no título ou descrição" aria-label="Pesquisar">
+        </div>
+        <?php foreach (['status' => ['Todos os status', STATUS],
+                        'prioridade' => ['Todas as prioridades', PRIORIDADES],
+                        'categoria' => ['Todas as categorias', CATEGORIAS]] as $nome => [$todos, $opcoes]): ?>
+        <div class="col-6 col-md-2">
+            <select class="form-select" name="<?= $nome ?>" aria-label="<?= $todos ?>">
+                <option value=""><?= $todos ?></option>
+                <?php foreach ($opcoes as $valor => $texto): ?>
+                <option value="<?= e($valor) ?>" <?= $filtros[$nome] === $valor ? 'selected' : '' ?>><?= e($texto) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <?php endforeach; ?>
+        <div class="col-6 col-md-2 d-flex gap-2">
+            <button class="btn btn-secondary flex-fill" type="submit">Filtrar</button>
+            <a class="btn btn-outline-secondary" href="<?= e($arquivo) ?>">Limpar</a>
+        </div>
+    </form>
+    <?php
+    tabela_chamados($usuario, listar_chamados($usuario, $filtros, $pagina));
+    links_paginacao($arquivo, $filtros, $pagina, $paginas);
+}

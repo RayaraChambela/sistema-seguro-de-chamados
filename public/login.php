@@ -7,14 +7,24 @@ $email = '';
 $erros = [];
 if (eh_post()) {
     $email = normalizar_email(campo('email'));
-    $usuario = verificar_credenciais($email, campo('senha'));
-    if ($usuario !== null) {
-        autenticar($usuario);
-        redirecionar(pagina_inicial($usuario['perfil']));
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    if (!reservar_tentativa($email, $ip)) {
+        registrar('login_bloqueado', null);
+        http_response_code(429);
+        $erros[] = 'Muitas tentativas. Aguarde 15 minutos e tente novamente.';
+    } else {
+        $usuario = verificar_credenciais($email, campo('senha'));
+        if ($usuario !== null) {
+            limpar_tentativas($email, $ip);
+            autenticar($usuario);
+            registrar('login', (int) $usuario['id']);
+            redirecionar(pagina_inicial($usuario['perfil']));
+        }
+        registrar('login_falhou', null);
+        http_response_code(401);
+        // Mesma mensagem para e-mail inexistente e senha errada.
+        $erros[] = 'E-mail ou senha inválidos.';
     }
-    http_response_code(401);
-    // Mesma mensagem para e-mail inexistente e senha errada.
-    $erros[] = 'E-mail ou senha inválidos.';
 }
 
 pagina_inicio('Entrar');

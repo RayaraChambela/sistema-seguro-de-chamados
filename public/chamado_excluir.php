@@ -16,5 +16,6 @@ if (!$excluido) {
     abortar(409, 'O chamado mudou enquanto a operação era processada. Nada foi excluído.');
 }
 
+registrar('chamado_excluido', (int) $usuario['id'], $id, 'autor id ' . $chamado['user_id']);
 mensagem_flash('success', 'Chamado excluído.');
 redirecionar(pagina_inicial($usuario['perfil']));

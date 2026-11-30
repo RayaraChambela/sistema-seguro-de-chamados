@@ -10,7 +10,8 @@ if (eh_post()) {
     // user_id vem da sessão; status e resposta da requisição são ignorados.
     [$dados, $erros] = validar_chamado(campo('titulo'), campo('descricao'), campo('categoria'), campo('prioridade'));
     if ($erros === []) {
-        criar_chamado((int) $usuario['id'], $dados);
+        $novoId = criar_chamado((int) $usuario['id'], $dados);
+        registrar('chamado_aberto', (int) $usuario['id'], $novoId);
         mensagem_flash('success', 'Chamado aberto com status pendente.');
         redirecionar('painel.php');
     }

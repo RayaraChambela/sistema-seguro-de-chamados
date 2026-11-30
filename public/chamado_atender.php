@@ -20,5 +20,6 @@ if (!atender_chamado($id, $chamado['status'], $novoStatus, $resposta === '' ? nu
     abortar(409, 'O chamado foi alterado por outra operação. Recarregue e tente novamente.');
 }
 
+registrar('chamado_atendido', (int) $usuario['id'], $id, $chamado['status'] . ' -> ' . $novoStatus);
 mensagem_flash('success', 'Atendimento registrado.');
 redirecionar('chamado_ver.php?id=' . $id);

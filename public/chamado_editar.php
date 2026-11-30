@@ -18,6 +18,7 @@ if (eh_post()) {
         if (!atualizar_chamado_pendente($id, (int) $usuario['id'], $dados)) {
             abortar(409, 'O chamado deixou de estar pendente. Nenhuma alteração foi feita.');
         }
+        registrar('chamado_editado', (int) $usuario['id'], $id);
         mensagem_flash('success', 'Chamado atualizado.');
         redirecionar('painel.php');
     }
