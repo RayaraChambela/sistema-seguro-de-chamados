@@ -9,7 +9,7 @@ if (eh_post()) {
     $email = normalizar_email(campo('email'));
     $ip = $_SERVER['REMOTE_ADDR'] ?? '';
     if (!reservar_tentativa($email, $ip)) {
-        registrar('login_bloqueado', null);
+        registrar_bloqueio();
         http_response_code(429);
         $erros[] = 'Muitas tentativas. Aguarde 15 minutos e tente novamente.';
     } else {
@@ -38,7 +38,7 @@ pagina_inicio('Entrar');
             <div class="mb-3">
                 <label class="form-label" for="email">E-mail</label>
                 <input class="form-control" type="email" id="email" name="email" maxlength="190"
-                       value="<?= e(mb_scrub($email)) ?>" autocomplete="username" required autofocus>
+                       value="<?= e($email) ?>" autocomplete="username" required autofocus>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="senha">Senha</label>

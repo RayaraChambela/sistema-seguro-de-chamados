@@ -35,7 +35,7 @@ pagina_inicio('Cadastro');
             <div class="mb-3">
                 <label class="form-label" for="email">E-mail</label>
                 <input class="form-control" type="email" id="email" name="email" maxlength="190"
-                       value="<?= e(mb_scrub($dados['email'])) ?>" autocomplete="email" required>
+                       value="<?= e($dados['email']) ?>" autocomplete="email" required>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="senha">Senha (mínimo de 8 caracteres)</label>

@@ -1,0 +1,3 @@
+# Proteção caso a pasta inteira seja copiada para o htdocs do Apache (XAMPP):
+# nada é servido fora de public/. O ideal é apontar o DocumentRoot para public/.
+Require all denied

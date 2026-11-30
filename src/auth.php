@@ -32,12 +32,18 @@ function verificar_credenciais(string $email, string $senha): ?array
     if (strlen($senha) > 72 || str_contains($senha, "\0")) {
         return null;
     }
-    $usuario = consulta(
-        'SELECT id, perfil, password_hash FROM users WHERE email = ?',
-        [$email]
-    )->fetch();
+    // A collation do banco ignora acentos e alguns caracteres invisíveis: "cárlos@" encontraria
+    // "carlos@", mas o limitador de tentativas os contaria como contas diferentes.
+    // Por isso o e-mail precisa ser válido (ASCII) e idêntico ao cadastrado.
+    $usuario = false;
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) !== false) {
+        $usuario = consulta(
+            'SELECT id, email, perfil, password_hash FROM users WHERE email = ?',
+            [$email]
+        )->fetch();
+    }
 
-    if ($usuario === false) {
+    if ($usuario === false || normalizar_email($usuario['email']) !== $email) {
         // Trabalho equivalente ao de password_verify: reduz a diferença de tempo
         // que revelaria se o e-mail existe.
         password_hash($senha, PASSWORD_DEFAULT);
