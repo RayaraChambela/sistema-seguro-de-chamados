@@ -1,0 +1,7 @@
+# Configuração local com credenciais: nunca versionar
+config/config.php
+.env
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
