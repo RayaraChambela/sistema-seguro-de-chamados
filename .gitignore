@@ -6,3 +6,4 @@ __pycache__/
 .DS_Store
 Thumbs.db
 database/criar_usuario_app.sql
+config/senhas-demo.local.txt

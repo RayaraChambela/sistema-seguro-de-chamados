@@ -12,7 +12,18 @@ PHP, MySQL, PDO e Bootstrap 5, sem framework. Atividade final de Desenvolvimento
 Testado em Ubuntu 24.04 com **PHP 8.3.6 e MySQL 8.0.46**. Windows, XAMPP e MariaDB não foram
 testados.
 
-## Instalação
+## Início rápido no Windows (VS Code)
+> O `iniciar.bat` e a tarefa do VS Code **ainda não foram testados no Windows**. O instalador
+> em PHP que eles chamam foi testado em Linux com MySQL 8.0.
+
+1. Deixe o MySQL ligado.
+2. No VS Code, use **Arquivo > Abrir Pasta** e escolha a pasta do projeto.
+3. Use **Terminal > Executar Tarefa > Iniciar sistema de chamados**, ou digite `.\iniciar.bat`
+   no terminal.
+4. Na primeira vez, informe o usuário administrador do MySQL. Anote as senhas de demonstração.
+5. Acesse <http://localhost:8000>.
+
+## Instalação manual
 Execute os comandos na pasta do projeto. A forma `-e "source ..."` evita o `<`, que o
 PowerShell não aceita.
 
