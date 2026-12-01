@@ -79,8 +79,13 @@ Em uma cópia do projeto, uma proteção foi desligada de cada vez e a suíte fo
 | [Painel do administrador](docs/evidencias/05-painel-admin.png) | [Atendimento](docs/evidencias/06-atendimento.png) |
 | [Menu no celular](docs/evidencias/07-celular-menu.png) | [XSS exibido como texto](docs/evidencias/08-xss-exibido-como-texto.png) |
 
+## Instalador local
+`database/instalar_local.php` foi testado em Linux: senha errada não cria `config.php`;
+instalação limpa e login funcionaram; um banco já existente não foi alterado. Foi acrescentado
+depois da execução registrada em `docs/evidencias`; a suíte foi repetida e continuou passando.
+
 ## Não testado
-Windows, XAMPP e MariaDB; HTTPS (inclusive o atributo `Secure`); aparelho celular real;
+`iniciar.bat` e a tarefa do VS Code; Windows, XAMPP e MariaDB; HTTPS (inclusive o atributo `Secure`); aparelho celular real;
 Firefox, Safari e Edge; medição de tempo de resposta do login; carga; auditoria independente.
 
 ## Roteiro para repetir manualmente (recomendado antes da apresentação)

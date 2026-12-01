@@ -38,5 +38,12 @@ serviram apenas de guia para a ordem das etapas.
 - **Filtros:** os textos apareciam cortados nas capturas de tela e foram encurtados.
 
 ## Prompts posteriores e revisões do aluno
+Pedido após a primeira entrega:
+
+> pode abrir no vscode para eu ver funcionando
+
+Resultado: o acesso à pasta no computador do aluno não foi autorizado pelo controle de
+permissões. A IA acrescentou `iniciar.bat`, `database/instalar_local.php` e uma tarefa do VS Code.
+
 _Preencher com os pedidos feitos depois desta entrega e com o que você mesmo revisou, testou ou
 decidiu mudar._
