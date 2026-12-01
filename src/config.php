@@ -6,8 +6,12 @@ function config(string $chave): mixed
 {
     static $config = null;
     if ($config === null) {
+        $exemplo = __DIR__ . '/../config/config.example.php';
         $local = __DIR__ . '/../config/config.php';
-        $config = require (is_file($local) ? $local : __DIR__ . '/../config/config.example.php');
+        // APP_ENV=test (definido pela suíte de testes) ignora a configuração local,
+        // para os testes nunca tocarem no banco de desenvolvimento.
+        $usarLocal = getenv('APP_ENV') !== 'test' && is_file($local);
+        $config = require ($usarLocal ? $local : $exemplo);
     }
     return $config[$chave];
 }
