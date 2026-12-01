@@ -1,0 +1,29 @@
+Execução de: php tests/testes.php (PHP 8.3.6, MySQL 8.0.46-0ubuntu0.24.04.5)
+Data: 30/11/2026 20:02 (America/Sao_Paulo)
+Commit testado: 5629438
+
+== Checklist de auditoria do enunciado ==
+[APROVADO] T01 Acesso sem autenticação (17 verificações)
+[APROVADO] T02 Credenciais inválidas (9 verificações)
+[APROVADO] T03 Armazenamento de senhas (10 verificações)
+[APROVADO] T04 Acesso a registros de terceiros (IDOR) (14 verificações)
+[APROVADO] T05 Escalonamento de privilégios no cadastro (5 verificações)
+[APROVADO] T06 Acesso administrativo indevido (7 verificações)
+[APROVADO] T07 Manipulação de status (6 verificações)
+[APROVADO] T08 SQL Injection (12 verificações)
+[APROVADO] T09 Cross-Site Scripting (XSS) (19 verificações)
+[APROVADO] T10 CSRF (26 verificações)
+[APROVADO] T11 Restrição de edição e exclusão (12 verificações)
+[APROVADO] T12 Encerramento da sessão (6 verificações)
+
+== Testes adicionais ==
+[APROVADO] A01 Cadastro e validação no servidor (RF01, RS09) (16 verificações)
+[APROVADO] A02 CRUD do funcionário e fluxo de atendimento (RF03, RF04) (12 verificações)
+[APROVADO] A03 Bloqueio temporário de login, inclusive variantes do e-mail (13 verificações)
+[APROVADO] A04 Expiração por inatividade e fixação de sessão (4 verificações)
+[APROVADO] A05 Conta removida ou rebaixada perde o acesso na hora (2 verificações)
+[APROVADO] A06 Auditoria, pesquisa, filtros e paginação (6 verificações)
+[APROVADO] A07 Toda página privada chama a guarda de acesso (9 verificações)
+
+Checklist: 12 aprovados / 0 reprovados / 0 não testados (12 testes).
+Adicionais: 7 aprovados / 0 reprovados.

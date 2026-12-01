@@ -80,3 +80,36 @@ Fluxo de uma requisição:
 ## 7. Definição de pronto
 Funcionalidade pronta = implementada, com permissão verificada no servidor, entrada validada,
 saída escapada e testada por requisição direta (não apenas pela interface).
+
+## 8. Modelagem do banco
+
+```
+users (1) ──< (N) tickets
+users (1) ──< (N) audit_log
+login_attempts (independente)
+```
+
+| Campo | Tipo e restrição | Justificativa |
+|---|---|---|
+| `users.id`, `tickets.id` | `INT UNSIGNED AUTO_INCREMENT`, PK | Chave simples e suficiente. A segurança não depende de o ID ser secreto |
+| `users.nome` | `VARCHAR(100) NOT NULL`, `CHECK` não vazio | Limite igual ao da validação |
+| `users.email` | `VARCHAR(190) NOT NULL`, `UNIQUE` | Unicidade garantida pelo banco, mesmo com cadastros simultâneos |
+| `users.password_hash` | `VARCHAR(255) NOT NULL` | Comporta algoritmos futuros de `password_hash` |
+| `users.perfil` | `ENUM`, padrão `funcionario` | Só dois valores válidos; o padrão é o de menor privilégio |
+| `tickets.user_id` | FK `NOT NULL`, `ON DELETE RESTRICT` | Não há chamado sem autor, e apagar usuário não apaga histórico em silêncio |
+| `tickets.titulo` | `VARCHAR(120) NOT NULL` | Cabe em uma linha da listagem |
+| `tickets.descricao` | `TEXT NOT NULL` | Texto longo, limitado a 5000 caracteres na aplicação |
+| `categoria`, `prioridade`, `status` | `ENUM NOT NULL` | Domínios fechados definidos no RF03 e no RF04 |
+| `status`, `prioridade` | padrão `pendente` e `media` | RF04 exige criação como pendente |
+| `tickets.resposta` | `TEXT NULL` | `NULL` significa ainda sem resposta |
+| `created_at`, `updated_at` | `DATETIME`, preenchidos pelo banco | O cliente não informa datas |
+| índices `(user_id, status)` e `(status)` | `KEY` | Listagem por dono e indicadores |
+
+O modelo mínimo do enunciado (`users` e `tickets`) foi mantido. `login_attempts` e `audit_log`
+servem apenas aos extras. `login_attempts` guarda o hash SHA-256 do e-mail; isso evita texto
+legível na tabela, mas não é anonimização.
+
+## 9. Planejado e realizado
+Todos os itens Must, Should e Could foram implementados. O cronograma de 120 minutos do
+enunciado é uma referência: o desenvolvimento foi feito por IA em uma sessão contínua, e os
+horários reais estão no `git log`.
