@@ -155,11 +155,11 @@ function conteudo_painel(array $usuario, string $arquivo): void
             <input class="form-control" name="q" value="<?= e($filtros['q']) ?>" maxlength="100"
                    placeholder="Pesquisar no título ou descrição" aria-label="Pesquisar">
         </div>
-        <?php foreach (['status' => ['Todos os status', STATUS],
-                        'prioridade' => ['Todas as prioridades', PRIORIDADES],
-                        'categoria' => ['Todas as categorias', CATEGORIAS]] as $nome => [$todos, $opcoes]): ?>
+        <?php foreach (['status' => ['Status', STATUS],
+                        'prioridade' => ['Prioridade', PRIORIDADES],
+                        'categoria' => ['Categoria', CATEGORIAS]] as $nome => [$todos, $opcoes]): ?>
         <div class="col-6 col-md-2">
-            <select class="form-select" name="<?= $nome ?>" aria-label="<?= $todos ?>">
+            <select class="form-select" name="<?= $nome ?>" aria-label="Filtrar por <?= $todos ?>">
                 <option value=""><?= $todos ?></option>
                 <?php foreach ($opcoes as $valor => $texto): ?>
                 <option value="<?= e($valor) ?>" <?= $filtros[$nome] === $valor ? 'selected' : '' ?>><?= e($texto) ?></option>

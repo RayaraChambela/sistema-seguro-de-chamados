@@ -5,3 +5,4 @@ config/config.php
 __pycache__/
 .DS_Store
 Thumbs.db
+database/criar_usuario_app.sql
