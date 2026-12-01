@@ -79,13 +79,44 @@ Em uma cópia do projeto, uma proteção foi desligada de cada vez e a suíte fo
 | [Painel do administrador](docs/evidencias/05-painel-admin.png) | [Atendimento](docs/evidencias/06-atendimento.png) |
 | [Menu no celular](docs/evidencias/07-celular-menu.png) | [XSS exibido como texto](docs/evidencias/08-xss-exibido-como-texto.png) |
 
+## Execução no navegador, no computador do aluno (Windows)
+- **Data:** 30/11/2026. **Quem executou:** a IA, pelo navegador do app Claude, em `localhost:8000`.
+- **Ambiente:** Windows, PHP 8.1 ou superior (versão exata não registrada), servidor embutido do
+  PHP e MariaDB do XAMPP na porta 3307 (o log do XAMPP indica a versão 10.4.32).
+- As operações indevidas foram enviadas por JavaScript na própria página, com a sessão do usuário.
+
+| # | Teste | Resultado observado | Situação |
+|---|---|---|---|
+| 1 | Acesso sem autenticação | 6 páginas privadas levaram ao login (somente GET) | [x] Aprovado |
+| 2 | Credenciais inválidas | Senha errada: 401, mensagem genérica, sem sessão | [x] Aprovado |
+| 3 | Armazenamento de senhas | A tabela não foi inspecionada neste computador | [ ] Não testado |
+| 4 | IDOR | Carlos no chamado 4 (Mariana): ver, editar e excluir com 404 | [x] Aprovado |
+| 5 | Escalonamento de privilégios | Cadastro com `perfil=admin` injetado criou funcionário; admin 403 | [x] Aprovado |
+| 6 | Acesso administrativo indevido | `admin_painel.php` e `auditoria.php`: 403 | [x] Aprovado |
+| 7 | Manipulação de status | Atendimento enviado por Carlos: 403 | [x] Aprovado |
+| 8 | SQL Injection | Login injetado: 401; busca e ID injetados não expuseram dados | [x] Aprovado |
+| 9 | XSS | Título e descrição exibidos como texto; nada executado (com a CSP ativa) | [x] Aprovado |
+| 10 | CSRF | Edição, exclusão e logout sem token ou com token falso: 403; exclusão por GET: 405 | [x] Aprovado |
+| 11 | Restrição de edição | Chamado em atendimento: editar e excluir com 403 | [x] Aprovado |
+| 12 | Encerramento da sessão | Após o logout, páginas privadas levaram ao login (reuso de cookie antigo não testado aqui) | [x] Aprovado |
+
+**Total nesta execução: 11 aprovados / 0 reprovados / 1 não testado (12 testes).**
+
+Também verificado: painéis dos dois perfis; fluxo até "Resolvido" (pular e voltar etapa: 422);
+resposta registrada; exclusão pelo administrador; tela de auditoria. Os erros no console eram
+as respostas 401, 403, 404, 405 e 422 provocadas pelos testes.
+
+Dados deixados no banco: a conta de teste `intruso@exemplo.test` e os registros de auditoria.
+O chamado de teste de XSS foi excluído. A suíte `tests/testes.php` **não** foi executada neste
+computador.
+
 ## Instalador local
 `database/instalar_local.php` foi testado em Linux: senha errada não cria `config.php`;
 instalação limpa e login funcionaram; um banco já existente não foi alterado. Foi acrescentado
 depois da execução registrada em `docs/evidencias`; a suíte foi repetida e continuou passando.
 
 ## Não testado
-`iniciar.bat` e a tarefa do VS Code; Windows, XAMPP e MariaDB; HTTPS (inclusive o atributo `Secure`); aparelho celular real;
+Suíte automatizada no Windows e com MariaDB; HTTPS (inclusive o atributo `Secure`); aparelho celular real;
 Firefox, Safari e Edge; medição de tempo de resposta do login; carga; auditoria independente.
 
 ## Roteiro para repetir manualmente (recomendado antes da apresentação)

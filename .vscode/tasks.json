@@ -5,7 +5,7 @@
             "label": "Iniciar sistema de chamados",
             "type": "process",
             "command": "cmd.exe",
-            "args": ["/c", "iniciar.bat"],
+            "args": ["/c", ".\\iniciar.bat"],
             "options": { "cwd": "${workspaceFolder}" },
             "presentation": { "reveal": "always", "focus": true, "panel": "dedicated" },
             "problemMatcher": []
